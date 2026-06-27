@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    image: gemini-chatbot:latest
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sSf http://localhost:3000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
